@@ -74,11 +74,11 @@
   ```
 * prepare the deployment
   ```
-  bosh micro deployment 
+  bosh micro deployment <deployment-name>
   ```
 * deploy the new micro bosh stemcell
   ```
-  bosh micro deploy
+  bosh micro deploy <path-to-stemcell>
   ```
 
 ## run BAT against the new micro bosh (optional testing)
