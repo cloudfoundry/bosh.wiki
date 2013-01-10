@@ -1,25 +1,28 @@
 ## AWS CPI code change 
 
 ### change 
-* make change 
-  e.g. edit aws_cpi/lib/cloud/aws/helpers.rb 
-* git commit 
+* make change, e.g. 
+  ```
+  edit aws_cpi/lib/cloud/aws/helpers.rb
+  ```
+* commit
 
 ### new CPI version 
 * update aws_cpi/lib/cloud/aws/version.rb 
 * build gem 
+  ```
   rake build 
+  ```
 * revert unwanted external gem updates 
 * update CHANGELOG 
-* git commit 
-  CHANGELOG + version.rb + Gemfile.lock + vendored gems 
+* commit CHANGELOG + version.rb + Gemfile.lock + vendored gems 
 
 ## Update director 
 
 ### include new aws cpi gem 
 * copy bosh_aws_cpi gem into director/vendor/cache 
 * update Gemfile & Gemfile.lock 
-* git commit 
+* commit 
 
 ## Update deployer 
 
@@ -27,34 +30,66 @@
 * copy bosh_aws_cpi gem into director/vendor/cache 
 * update bosh_deployer.gemspec & Gemfile.lock 
 * bundle 
-* git commit 
+* commit 
 
 ### release new bosh_deployer gem 
 * edit deployer/lib/version.rb 
-* rake build 
+* build the gem
+  ```
+  rake build 
+  ```
 * update CHANGELOG 
-* git commit 
-  version.rb + Gemfile.lock 
-* gem push ... 
+* commit version.rb + Gemfile.lock 
+* push to rubygems
+  ```
+  gem push ... 
+  ```
 
 ## bosh release 
-* mkdir bosh-release/alt_src 
-* ln -s ~/cf/bosh ~/cf/bosh-release/alt_src/bosh 
-* cd ~/cf/bosh-release/ 
-* bosh create release --force --with-tarball 
+* make the 'src_alt' test directory for the bosh release
+  ```
+  mkdir bosh-release/src_alt 
+  ```
+* set up the 'src_alt' directory to bring in your local bosh code
+  ```
+  ln -s ~/cf/bosh ~/cf/bosh-release/src_alt/bosh 
+  ```
+* create the bosh release tarball
+  ```
+  cd ~/cf/bosh-release/ 
+  bosh create release --force --with-tarball 
+  ```
 
 ## build micro bosh stemcell 
-* cd ~/cf/bosh/agent 
-* rake stemcell2[aws,~/cf/bosh-release/micro/aws.yml,~/cf/bosh/release/dev_release/<latest>.tgz] (assumes Linux)
+* build the bosh micro stemcell using the agent's rake task (assumes Linux)
+  ```
+  cd ~/cf/bosh/agent 
+  rake stemcell2:micro[aws,~/cf/bosh-release/micro/aws.yml,~/cf/bosh/release/dev_release/<latest>.tgz]
+  ```
 
 ## deploy micro bosh 
-* gem install bosh_deployer (newly created gem) 
-* bosh micro deployment 
-* bosh micro deploy <new micro bosh stemcell> 
+* install the newly created bosh_deployer gem
+  ```
+  gem install bosh_deployer
+  ```
+* prepare the deployment
+  ```
+  bosh micro deployment 
+  ```
+* deploy the new micro bosh stemcell
+  ```
+  bosh micro deploy
+  ```
 
 ## run BAT against the new micro bosh (optional testing)
-* cd ~/cf/bosh/bat 
+* go to the test directory
+  ```
+  cd ~/cf/bosh/bat 
+  ```
 * set environment 
-* rake bat 
+* execute the bat tests
+  ```
+  rake bat 
+  ```
 
 NB: if not working on Linux, you'll need to copy the bosh release tarball to a Linux environment with bosh source code to run the stemcell builder rake task when **building micro bosh stemcell**.  After building the stemcell tarball, you can copy it back to your non-Linux environment.
