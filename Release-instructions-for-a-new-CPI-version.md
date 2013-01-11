@@ -70,6 +70,7 @@
 ## deploy micro bosh 
 * install the newly created bosh_deployer gem
   ```
+  cd ~/cf/bosh/deployments
   gem install bosh_deployer
   ```
 * prepare the deployment
