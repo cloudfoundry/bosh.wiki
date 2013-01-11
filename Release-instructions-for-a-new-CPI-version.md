@@ -1,5 +1,7 @@
 ## AWS CPI code change 
 
+Assuming you have a `bosh` directory (`<bosh_path>`) and `bosh-release` directory (`<bosh_release_path>`) as sibling directories:
+
 ### change 
 * make change, e.g. 
   ```
@@ -52,25 +54,25 @@
   ```
 * set up the 'src_alt' directory to bring in your local bosh code
   ```
-  ln -s ~/cf/bosh ~/cf/bosh-release/src_alt/bosh 
+  ln -s <bosh_path> <bosh_release_path>/src_alt/bosh 
   ```
 * create the bosh release tarball
   ```
-  cd ~/cf/bosh-release/ 
+  cd <bosh_release_path>
   bosh create release --force --with-tarball 
   ```
 
 ## build micro bosh stemcell 
 * build the bosh micro stemcell using the agent's rake task (assumes Linux)
   ```
-  cd ~/cf/bosh/agent 
-  rake stemcell2:micro[aws,~/cf/bosh-release/micro/aws.yml,~/cf/bosh/release/dev_release/<latest>.tgz]
+  cd <bosh_path>/agent 
+  rake stemcell2:micro[aws,<bosh_release_path>/micro/aws.yml,<bosh_path>/release/dev_release/<latest>.tgz]
   ```
 
 ## deploy micro bosh 
 * install the newly created bosh_deployer gem
   ```
-  cd ~/cf/bosh/deployments
+  cd <bosh_path>/deployments
   gem install bosh_deployer
   ```
 * prepare the deployment
@@ -85,7 +87,7 @@
 ## run BAT against the new micro bosh (optional testing)
 * go to the test directory
   ```
-  cd ~/cf/bosh/bat 
+  cd <bosh_path>/bat 
   ```
 * set environment 
 * execute the bat tests
