@@ -1,1 +1,0 @@
-Dr Nic has written a [bosh plugin](https://github.com/StarkAndWayne/bosh-bootstrap) which helps you to setup an inception VM.
