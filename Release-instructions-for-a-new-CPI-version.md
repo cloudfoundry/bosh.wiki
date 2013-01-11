@@ -70,6 +70,7 @@ Assuming you have a `bosh` directory (`<bosh_path>`) and `bosh-release` director
   ```
 
 ## deploy micro bosh 
+If you are deploying micro bosh to AWS using a stemcell in .tgz format, you have to do it from a VM in AWS. This VM is called [inception VM](Inception-VM).
 * install the newly created bosh_deployer gem
   ```
   cd <bosh_path>/deployments
