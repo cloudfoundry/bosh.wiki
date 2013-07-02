@@ -5,8 +5,8 @@ The goal is to allow objects to acquire dependencies while still preserving the 
 In the past, Director relied on the `Config` object to maintain all application-scoped state. Migrating to DI, we use the `App` object to maintain all application-scoped state (preferably in decomposed objects). Follow [this pattern](https://github.com/cloudfoundry/bosh/blob/master/director/lib/director/jobs/backup.rb) to initialize an object with dependencies:
 
     class Something
-      def initialize(param, options={})
-        @param = param
+      def initialize(mandatory_param, options={})
+        @mandatory_param = mandatory_param
         @dependent_scoped_thing = options.fetch(:cheap_thing) { CheapThing.new }
         @application_scoped_thing = options.fetch(:expensive_thing) { App.instance.thing_service.thing }
       end
