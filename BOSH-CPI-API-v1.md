@@ -62,6 +62,8 @@ No return value
 
 ## detach_disk
 
+## get_disks
+
 
 # Disk snapshots
 
@@ -69,9 +71,9 @@ No return value
 
 ## delete_snapshot
 
-## get_disks
-
 
 # Misc
 
 ## current_vm_id
+
+## ping
