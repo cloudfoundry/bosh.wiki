@@ -1,6 +1,15 @@
 # Glossary
 
-- `Cloud IDs` are ids that BOSH Director receives from CPI methods, saves to DB and passes back into CPI methods
+- `Cloud ID` is an ID (string) that BOSH Director uses to reference any created infrastructure resource; typically CPI methods return cloud IDs and later receive them. For example AWS CPI's `#create_vm` method would return `i-f789df` and `#attach_disk` would take it.
+
+- `cloud_properties` is a hash that can be specified for several objects (resource pool, stemcell, network) to provide infrastructure specific settings to the CPI for that object. For example resource pool's `cloud_properties` for AWS can specify `instance_type`:
+
+```
+resource_pools:
+- name: large_machines
+  cloud_properties:
+    instance_type: r3.8xlarge
+```
 
 # Stemcell management
 
@@ -33,9 +42,9 @@ No return value
 #### Arguments
 - `agent_id` (string) id selected by the BOSH Director for the VM's agent
 - `stemcell_cid` (stirng) cloud ID of the stemcell to use as a base image for new VM
-- `resource_pool` (hash) resource pool hash specified in the deployment manifest
+- `cloud_properties` (hash) cloud properties hash specified in the deployment manifest under VM's resource pool
 - `networks` (array of hashes) array of network hashes that specify networks VM must be configured
-- `disk_cids` (array of strings) array of `disk_cid`s for each disk that created VM will be most _likely_ attached
+- `disk_cids` (array of strings) array of `disk_cid`s for each disk that created VM will be most _likely_ attached; they could be used to optimize VM placement so that disks are located nearby
 - `environment` (hash) resource pool's env hash specified in deployment manifest
 
 #### Returned
