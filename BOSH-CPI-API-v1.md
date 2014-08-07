@@ -1,6 +1,6 @@
 # Glossary
 
-- `Cloud IDs` are ids that BOSH Director saves and passes back into CPI methods
+- `Cloud IDs` are ids that BOSH Director receives from CPI methods, saves to DB and passes back into CPI methods
 
 # Stemcell management
 
