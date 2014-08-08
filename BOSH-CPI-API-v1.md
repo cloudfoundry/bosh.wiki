@@ -16,18 +16,18 @@ resource_pools:
 ## create_stemcell
 
 #### Arguments
-- `image_path` path to a stemcell image on a local FS extracted from the stemcell tarball
-- `cloud_properties` cloud properties hash extracted from the stemcell tarball
+- `image_path` (string) path to a stemcell image on a local FS extracted from the stemcell tarball
+- `cloud_properties` (hash) cloud properties hash extracted from the stemcell tarball
 
 #### Returned
-- `cid` cloud ID of the created stemcell (e.g. stemcells in AWS CPI are made into AMIs so cid would be `ami-83fdflf`)
+- `cid` (string) cloud ID of the created stemcell (e.g. stemcells in AWS CPI are made into AMIs so cid would be `ami-83fdflf`)
 
 [Example create_stemcell.go](https://github.com/cppforlife/bosh-warden-cpi/blob/master/action/create_stemcell.go)
 
 ## delete_stemcell
 
 #### Arguments
-- `stemcell_cid` cloud ID returned from `create_stemcell`
+- `stemcell_cid` (string) cloud ID returned from `create_stemcell`
 
 #### Returned
 No return value
@@ -48,11 +48,23 @@ No return value
 - `environment` (hash) resource pool's env hash specified in deployment manifest
 
 #### Returned
-- `vm_cid` cloud ID of the created VM
+- `vm_cid` (string) cloud ID of the created VM
 
 ## delete_vm
 
+#### Arguments
+- `vm_cid` (string) cloud ID returned from `create_vm`
+
+#### Returned
+No return value
+
 ## has_vm
+
+#### Arguments
+- `vm_cid` (string) cloud ID returned from `create_vm`
+
+#### Returned
+- `exists` (bool) represents if VM with given cloud ID still exists
 
 ## reboot_vm
 
