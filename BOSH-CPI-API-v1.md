@@ -15,8 +15,10 @@ resource_pools:
 
 ## create_stemcell
 
+Creates a reusable VM image in the IaaS from the stemcell image. It's used later for creating VMs. For example AWS CPI creates an AMI and returns AMI ID.
+
 #### Arguments
-- `image_path` (string) path to a stemcell image on a local FS extracted from the stemcell tarball
+- `image_path` (string) path to the stemcell image on a local FS extracted from the stemcell tarball
 - `cloud_properties` (hash) cloud properties hash extracted from the stemcell tarball
 
 #### Returned
@@ -24,10 +26,15 @@ resource_pools:
 
 [Example create_stemcell.go](https://github.com/cppforlife/bosh-warden-cpi/blob/master/action/create_stemcell.go)
 
+#### Related
+- light stemcells
+
 ## delete_stemcell
 
+Deletes previously created stemcell. Assume that none of the VMs require presence of the stemcell.
+
 #### Arguments
-- `stemcell_cid` (string) cloud ID returned from `create_stemcell`
+- `stemcell_cid` (string) cloud ID of the stemcell to delete; returned from `create_stemcell`
 
 #### Returned
 No return value
@@ -38,6 +45,8 @@ No return value
 # VM management
 
 ## create_vm
+
+Creates a new VM based on the stemcell. Created VM must be accessible on provided networks.
 
 #### Arguments
 - `agent_id` (string) id selected by the BOSH Director for the VM's agent
@@ -52,38 +61,64 @@ No return value
 
 ## delete_vm
 
+Deletes the VM. Assume that all disks were detached.
+
 #### Arguments
-- `vm_cid` (string) cloud ID returned from `create_vm`
+- `vm_cid` (string) cloud ID of the VM to delete; returned from `create_vm`
 
 #### Returned
 No return value
 
 ## has_vm
 
+Checks for VM presence.
+
 #### Arguments
-- `vm_cid` (string) cloud ID returned from `create_vm`
+- `vm_cid` (string) cloud ID of the VM to check; returned from `create_vm`
 
 #### Returned
-- `exists` (bool) represents if VM with given cloud ID still exists
+- `exists` (bool) returns true if VM is present
 
 ## reboot_vm
 
+Reboots the VM.
+
 ## set_vm_metadata
 
+Adds metadata to the VM.
+
 ## configure_networks
+
+Modifies VM network configuration.
 
 
 # Disk management
 
 ## create_disk
 
+Creates disk with specific size in the IaaS.
+
 ## delete_disk
+
+Deletes disk from the IaaS. Assume that disk was detached from all VMs.
 
 ## attach_disk
 
+Attaches disk to the VM.
+
 ## detach_disk
 
+Detaches disk from the VM.
+
 ## get_disks
+
+Returns list of disks attached to the VM.
+
+#### Arguments
+- `vm_cid` (string) cloud ID of the VM
+
+#### Returned
+- `disk_cids` (array of strings) array of `disk_cid`s that are attached to the VM
 
 
 # Disk snapshots
