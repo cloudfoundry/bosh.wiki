@@ -1,6 +1,6 @@
 # Glossary
 
-- `Cloud ID` is an ID (string) that BOSH Director uses to reference any created infrastructure resource; typically CPI methods return cloud IDs and later receive them. For example AWS CPI's `#create_vm` method would return `i-f789df` and `#attach_disk` would take it.
+- `Cloud ID` is an ID (string) that BOSH Director uses to reference any created infrastructure resource; typically CPI methods return cloud IDs and later receive them. For example AWS CPI's `create_vm` method would return `i-f789df` and `attach_disk` would take it.
 
 - `cloud_properties` is a hash that can be specified for several objects (resource pool, stemcell, network) to provide infrastructure specific settings to the CPI for that object. For example resource pool's `cloud_properties` for AWS can specify `instance_type`:
 
@@ -53,7 +53,7 @@ Creates a new VM based on the stemcell. Created VM must be accessible on the pro
 - `stemcell_cid` (stirng) cloud ID of the stemcell to use as a base image for new VM
 - `cloud_properties` (hash) cloud properties hash specified in the deployment manifest under VM's resource pool
 - `networks` (array of hashes) array of network hashes that specify networks VM must be configured
-- `disk_cids` (array of strings) array of `disk_cid`s for each disk that created VM will be most _likely_ attached; they could be used to optimize VM placement so that disks are located nearby
+- `disk_cids` (array of strings) array of `disk_cid`s for each disk that created VM will most _likely_ be attached; they could be used to optimize VM placement so that disks are located nearby
 - `environment` (hash) resource pool's env hash specified in deployment manifest
 
 ###### Returned
@@ -108,7 +108,7 @@ Modifies VM network configuration. Assume that VM can be either on or off.
 
 Some infrastructures do not support network reconfiguration while VM is powered on. It's safe to power off the VM, then reconfigure networks and power it back on. Waiting for the VM to finish powering on is not required because BOSH Director waits until VM's agent returns a ping via NATS.
 
-For infrastructures that do support network reconfiguration, `Bosh::Clouds::NotSupported` error should be raised so that BOSH Director can delete and create a new VM with desired network configuration.
+For infrastructures that do support network reconfiguration or when VM cannot be reconfigured to a new state from its current state, `Bosh::Clouds::NotSupported` error should be raised. BOSH Director will delete the VM (via `delete_vm`) and create a new VM with desired network configuration (via `create_vm`).
 
 ###### Arguments
 - `vm_cid` (string) cloud ID of the VM to modify; returned from `create_vm`
@@ -121,11 +121,18 @@ No return value
 
 ## create_disk
 
-Creates disk with specific size in the IaaS.
+Creates disk with specific size. Disk does not belong to any given VM.
+
+###### Arguments
+- `size` (integer) size of the disk in MiB
+- `vm_cid` (string) cloud ID of the VM created disk will most _likely_ be attached; it could be used to optimize disk placement so that disk is located near the VM
+
+###### Returned
+- `disk_cid` (string) cloud ID of the created disk
 
 ## delete_disk
 
-Deletes disk from the IaaS. Assume that disk was detached from all VMs.
+Deletes disk. Assume that disk was detached from all VMs.
 
 ###### Arguments
 - `disk_cid` (string) cloud ID of the disk to delete
