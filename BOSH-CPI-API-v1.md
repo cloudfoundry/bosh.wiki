@@ -17,26 +17,26 @@ resource_pools:
 
 Creates a reusable VM image in the IaaS from the stemcell image. It's used later for creating VMs. For example AWS CPI creates an AMI and returns AMI ID.
 
-#### Arguments
+###### Arguments
 - `image_path` (string) path to the stemcell image on a local FS extracted from the stemcell tarball
 - `cloud_properties` (hash) cloud properties hash extracted from the stemcell tarball
 
-#### Returned
+###### Returned
 - `cid` (string) cloud ID of the created stemcell (e.g. stemcells in AWS CPI are made into AMIs so cid would be `ami-83fdflf`)
 
-[Example create_stemcell.go](https://github.com/cppforlife/bosh-warden-cpi/blob/master/action/create_stemcell.go)
-
-#### Related
+###### Related
 - light stemcells
+
+[Example create_stemcell.go](https://github.com/cppforlife/bosh-warden-cpi/blob/master/action/create_stemcell.go)
 
 ## delete_stemcell
 
 Deletes previously created stemcell. Assume that none of the VMs require presence of the stemcell.
 
-#### Arguments
+###### Arguments
 - `stemcell_cid` (string) cloud ID of the stemcell to delete; returned from `create_stemcell`
 
-#### Returned
+###### Returned
 No return value
 
 [Example delete_stemcell.go](https://github.com/cppforlife/bosh-warden-cpi/blob/master/action/delete_stemcell.go)
@@ -48,7 +48,7 @@ No return value
 
 Creates a new VM based on the stemcell. Created VM must be accessible on provided networks.
 
-#### Arguments
+###### Arguments
 - `agent_id` (string) id selected by the BOSH Director for the VM's agent
 - `stemcell_cid` (stirng) cloud ID of the stemcell to use as a base image for new VM
 - `cloud_properties` (hash) cloud properties hash specified in the deployment manifest under VM's resource pool
@@ -56,27 +56,27 @@ Creates a new VM based on the stemcell. Created VM must be accessible on provide
 - `disk_cids` (array of strings) array of `disk_cid`s for each disk that created VM will be most _likely_ attached; they could be used to optimize VM placement so that disks are located nearby
 - `environment` (hash) resource pool's env hash specified in deployment manifest
 
-#### Returned
+###### Returned
 - `vm_cid` (string) cloud ID of the created VM
 
 ## delete_vm
 
 Deletes the VM. Assume that all disks were detached.
 
-#### Arguments
+###### Arguments
 - `vm_cid` (string) cloud ID of the VM to delete; returned from `create_vm`
 
-#### Returned
+###### Returned
 No return value
 
 ## has_vm
 
 Checks for VM presence.
 
-#### Arguments
+###### Arguments
 - `vm_cid` (string) cloud ID of the VM to check; returned from `create_vm`
 
-#### Returned
+###### Returned
 - `exists` (bool) returns true if VM is present
 
 ## reboot_vm
@@ -114,10 +114,10 @@ Detaches disk from the VM.
 
 Returns list of disks attached to the VM.
 
-#### Arguments
+###### Arguments
 - `vm_cid` (string) cloud ID of the VM
 
-#### Returned
+###### Returned
 - `disk_cids` (array of strings) array of `disk_cid`s that are attached to the VM
 
 
