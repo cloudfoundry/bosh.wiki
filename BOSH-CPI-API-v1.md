@@ -48,6 +48,8 @@ No return value
 
 Creates a new VM based on the stemcell. Created VM must be accessible on the provided networks.
 
+Make sure to properly delete created resources if VM cannot be successfully created. 
+
 ###### Arguments
 - `agent_id` (string) id selected by the BOSH Director for the VM's agent
 - `stemcell_cid` (stirng) cloud ID of the stemcell to use as a base image for new VM
@@ -62,6 +64,8 @@ Creates a new VM based on the stemcell. Created VM must be accessible on the pro
 ## delete_vm
 
 Deletes the VM. Assume that all disks were detached.
+
+To avoid losing track of VMs, make sure to raise an error if VM deletion is not absolutely certain.
 
 ###### Arguments
 - `vm_cid` (string) cloud ID of the VM to delete; returned from `create_vm`
@@ -134,6 +138,8 @@ Creates disk with specific size. Disk does not belong to any given VM.
 
 Deletes disk. Assume that disk was detached from all VMs.
 
+To avoid losing track of disks, make sure to raise an error if disk deletion is not absolutely certain.
+
 ###### Arguments
 - `disk_cid` (string) cloud ID of the disk to delete; returned from `create_disk`
 
@@ -164,7 +170,7 @@ No return value
 
 ## get_disks
 
-Returns list of disks currently attached to the VM.
+Returns list of disks _currently_ attached to the VM.
 
 ###### Arguments
 - `vm_cid` (string) cloud ID of the VM
