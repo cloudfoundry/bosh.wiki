@@ -135,7 +135,7 @@ Creates disk with specific size. Disk does not belong to any given VM.
 Deletes disk. Assume that disk was detached from all VMs.
 
 ###### Arguments
-- `disk_cid` (string) cloud ID of the disk to delete
+- `disk_cid` (string) cloud ID of the disk to delete; returned from `create_disk`
 
 ###### Returned
 No return value
