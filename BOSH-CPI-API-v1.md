@@ -61,6 +61,14 @@ Make sure to properly delete created resources if VM cannot be successfully crea
 ###### Returned
 - `vm_cid` (string) cloud ID of the created VM
 
+###### Agent communication
+
+For the BOSH Agent to successfully start on the created VM, several communication settings must be exposed which include network configuration, message bus location, agent id, etc. Each infrastructure might have a different way of exposing such settings. For example AWS CPI uses instance user metadata and BOSH Registry. vSphere CPI uses CDROM drive. Most CPIs choose to communicate with default BOSH Agent hence communication settings follow certain format:
+
+```
+# BOSH Agent infrastructure settings
+```
+
 ## delete_vm
 
 Deletes the VM. Assume that all disks were detached.
