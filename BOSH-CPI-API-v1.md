@@ -22,7 +22,7 @@ Creates a reusable VM image in the IaaS from the stemcell image. It's used later
 - `cloud_properties` (hash) cloud properties hash extracted from the stemcell tarball
 
 ###### Returned
-- `cid` (string) cloud ID of the created stemcell (e.g. stemcells in AWS CPI are made into AMIs so cid would be `ami-83fdflf`)
+- `stemcell_cid` (string) cloud ID of the created stemcell (e.g. stemcells in AWS CPI are made into AMIs so cid would be `ami-83fdflf`)
 
 ###### Related
 - light stemcells
@@ -46,7 +46,7 @@ No return value
 
 ## create_vm
 
-Creates a new VM based on the stemcell. Created VM must be accessible on provided networks.
+Creates a new VM based on the stemcell. Created VM must be accessible on the provided networks.
 
 ###### Arguments
 - `agent_id` (string) id selected by the BOSH Director for the VM's agent
@@ -83,13 +83,32 @@ Checks for VM presence.
 
 Reboots the VM.
 
+###### Arguments
+- `vm_cid` (string) cloud ID of the VM to reboot; returned from `create_vm`
+
+###### Returned
+No return value
+
 ## set_vm_metadata
 
-Adds metadata to the VM.
+Sets VM's metadata.
+
+###### Arguments
+- `vm_cid` (string) cloud ID of the VM to modify; returned from `create_vm`
+- `metadata` (hash) metadata hash
+
+###### Returned
+No return value
 
 ## configure_networks
 
-Modifies VM network configuration.
+Modifies VM network configuration. Assume that VM is created but can be either on or off.
+
+###### Arguments
+- `vm_cid` (string) cloud ID of the VM to modify; returned from `create_vm`
+
+###### Returned
+No return value
 
 
 # Disk management
@@ -102,23 +121,43 @@ Creates disk with specific size in the IaaS.
 
 Deletes disk from the IaaS. Assume that disk was detached from all VMs.
 
+###### Arguments
+- `disk_cid` (string) cloud ID of the disk to delete
+
+###### Returned
+No return value
+
 ## attach_disk
 
 Attaches disk to the VM.
+
+###### Arguments
+- `vm_cid` (string) cloud ID of the VM
+- `disk_cid` (string) cloud ID of the disk
+
+###### Returned
+No return value
 
 ## detach_disk
 
 Detaches disk from the VM.
 
+###### Arguments
+- `vm_cid` (string) cloud ID of the VM
+- `disk_cid` (string) cloud ID of the disk
+
+###### Returned
+No return value
+
 ## get_disks
 
-Returns list of disks attached to the VM.
+Returns list of disks currently attached to the VM.
 
 ###### Arguments
 - `vm_cid` (string) cloud ID of the VM
 
 ###### Returned
-- `disk_cids` (array of strings) array of `disk_cid`s that are attached to the VM
+- `disk_cids` (array of strings) array of `disk_cid`s that are currently attached to the VM
 
 
 # Disk snapshots
