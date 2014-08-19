@@ -81,7 +81,9 @@ Checks for VM presence.
 
 ## reboot_vm
 
-Reboots the VM.
+Reboots the VM. 
+
+Waiting for the VM to finish rebooting is not required because BOSH Director waits until VM's agent returns a ping via NATS.
 
 ###### Arguments
 - `vm_cid` (string) cloud ID of the VM to reboot; returned from `create_vm`
@@ -102,7 +104,11 @@ No return value
 
 ## configure_networks
 
-Modifies VM network configuration. Assume that VM is created but can be either on or off.
+Modifies VM network configuration. Assume that VM can be either on or off. 
+
+Some infrastructures do not support network reconfiguration while VM is powered on. It's safe to power off the VM, then reconfigure networks and power it back on. Waiting for the VM to finish powering on is not required because BOSH Director waits until VM's agent returns a ping via NATS.
+
+For infrastructures that do support network reconfiguration, `Bosh::Clouds::NotSupported` error should be raised so that BOSH Director can delete and create a new VM with desired network configuration.
 
 ###### Arguments
 - `vm_cid` (string) cloud ID of the VM to modify; returned from `create_vm`
