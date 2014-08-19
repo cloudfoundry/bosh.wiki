@@ -116,6 +116,7 @@ For infrastructures that do support network reconfiguration or when VM cannot be
 
 ###### Arguments
 - `vm_cid` (string) cloud ID of the VM to modify; returned from `create_vm`
+- `networks` (array of hashes) array of network hashes that specify networks VM must be configured
 
 ###### Returned
 No return value
@@ -145,6 +146,16 @@ To avoid losing track of disks, make sure to raise an error if disk deletion is 
 
 ###### Returned
 No return value
+
+## has_disk
+
+Checks for disk presence.
+
+###### Arguments
+- `disk_cid` (string) cloud ID of the disk to check; returned from `create_disk`
+
+###### Returned
+- `exists` (bool) returns true if disk is present
 
 ## attach_disk
 
