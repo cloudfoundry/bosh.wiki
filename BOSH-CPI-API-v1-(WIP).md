@@ -54,7 +54,7 @@ Make sure to properly delete created resources if VM cannot be successfully crea
 - `agent_id` (string) id selected by the BOSH Director for the VM's agent
 - `stemcell_cid` (stirng) cloud ID of the stemcell to use as a base image for new VM
 - `cloud_properties` (hash) cloud properties hash specified in the deployment manifest under VM's resource pool
-- `networks` (array of hashes) array of network hashes that specify networks VM must be configured
+- `networks` (hash) networks hash that specifies which VM networks must be configured (e.g. `{"net1": { ... }, "net2": { ... }}`
 - `disk_cids` (array of strings) array of `disk_cid`s for each disk that created VM will most _likely_ be attached; they could be used to optimize VM placement so that disks are located nearby
 - `environment` (hash) resource pool's env hash specified in deployment manifest
 
